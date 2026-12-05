@@ -1,146 +1,151 @@
-.jumbotron{
-    padding-top: 6rem;
-    background-color: #e2edff;
+section {
+  padding-top: 5rem;
 }
 
-#gallery{
-    background-color: #e2edff;
+.jumbotron {
+  padding-top: 6rem;
 }
 
-/* Gallery: semua kartu sama lebar dan sama tinggi */
-#gallery .gallery-grid{
-    display: grid;
-    grid-template-columns: 1fr;
-    grid-auto-rows: 1fr;
+.jumbotron,
+#gallery,
+#contact {
+  background-color: #e2edff;
 }
 
-@media (min-width: 768px){
-    #gallery .gallery-grid{
-        grid-template-columns: repeat(3, 1fr);
-    }
+/* Keep gallery cards the same height within the grid. */
+.gallery-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  grid-auto-rows: 1fr;
 }
 
-#gallery .gallery-grid > div{
-    width: auto;
+@media (min-width: 768px) {
+  .gallery-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
 }
 
-#gallery .card{
-    height: 100%;
-    transition: box-shadow 0.3s;
+.gallery-grid .card {
+  height: 100%;
+  transition: box-shadow 0.3s;
 }
 
-#gallery .card:hover{
-    box-shadow: 0 0.5rem 1.5rem rgba(13, 110, 253, 0.25);
+.gallery-grid .card:hover {
+  box-shadow: 0 0.5rem 1.5rem rgba(13, 110, 253, 0.25);
 }
 
-#gallery .card-img-top{
-    aspect-ratio: 16 / 9;
-    object-fit: cover;
-    object-position: top;
+.gallery-grid .card-img-top {
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  object-position: top;
 }
 
-section{
-    padding-top: 5rem;
+/* Keyboard collection */
+.keyboards-box {
+  position: relative;
+  height: 500px;
+  background-color: #0c6efd;
+  border-radius: 10px;
+  transform-style: preserve-3d;
+  container-type: inline-size;
 }
 
-#contact{
-    background-color: #e2edff;
+.keyboards-box::before,
+.keyboards-box::after {
+  position: absolute;
+  left: 50%;
+  color: #fff;
+  font-weight: bold;
+  font-style: italic;
+  white-space: nowrap;
+  transform: translateX(-50%);
+  opacity: 0;
+  transition: 0.5s;
 }
 
-
-/* My Keyboards */
-.keyboards-box{
-    position: relative;
-    background-color: #0c6efd;
-    border-radius: 10px;
-    height: 500px;
-    transform-style: preserve-3d;
-    container-type: inline-size;
+.keyboards-box::before {
+  content: attr(data-top);
+  top: 30px;
+  font-size: 6em;
+  font-size: min(6em, 16cqw);
 }
 
-.keyboards-box::before{
-    content: attr(data-top);
-    position: absolute;
-    color: #fff;
-    font-size: 6em;
-    font-size: min(6em, 16cqw);
-    white-space: nowrap;
-    font-weight: bold;
-    font-style: italic;
-    top: 30px;
-    left: 50%;
-    transform: translate(-50%, 0);
-    opacity: 0;
-    transition: 0.5s;
+.keyboards-box::after {
+  content: attr(data-bottom);
+  top: 350px;
+  font-size: 4em;
+  font-size: min(4em, 14cqw);
 }
 
-.keyboards-box:hover::before{
-    opacity: 0.2;
+.keyboards-box:hover::before,
+.keyboards-box:hover::after {
+  opacity: 0.2;
 }
 
-.keyboards-box::after{
-    content: attr(data-bottom);
-    position: absolute;
-    color: #fff;
-    font-size: 4em;
-    font-size: min(4em, 14cqw);
-    white-space: nowrap;
-    font-weight: bold;
-    font-style: italic;
-    top: 350px;
-    left: 50%;
-    transform: translate(-50%, 0);
-    opacity: 0;
-    transition: 0.5s;
+.keyboard-name {
+  position: absolute;
+  top: 0;
+  width: 100%;
+  color: #fff;
+  text-align: center;
+  font-size: 2em;
+  opacity: 0;
+  transform: translate3d(0, 0, 50px);
+  transition: 0.5s;
 }
 
-.keyboards-box:hover::after{
-    opacity: 0.2;
+.keyboards-box:is(:hover, :focus-within) .keyboard-name {
+  top: 20px;
+  opacity: 1;
 }
 
-.keyboard-name{
-    position: absolute;
-    top: 0;
-    width: 100%;
-    color: #fff;
-    text-align: center;
-    font-size: 2em;
-    opacity: 0;
-    transform: translate3d(0, 0, 50px);
-    transition: 0.5s;
+.keyboard-detail-button {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translate3d(-50%, 0, 100px);
+  opacity: 0;
+  transition: 0.5s;
 }
 
-.keyboards-box:hover .keyboard-name{
+.keyboards-box:is(:hover, :focus-within) .keyboard-detail-button {
+  bottom: 20px;
+  opacity: 1;
+}
+
+@media (hover: none) {
+  .keyboard-name {
     top: 20px;
     opacity: 1;
-}
+  }
 
-.keyboard-detail-button{
-    position: absolute;
-    bottom: 0;
-    left: 50%;
-    transform: translate3d(-50%, 0, 100px);
-    opacity: 0;
-    transition: 0.5s;
-}
-
-.keyboards-box:hover .keyboard-detail-button{
-    opacity: 1;
+  .keyboard-detail-button {
     bottom: 20px;
+    transform: translateX(-50%);
+    opacity: 1;
+  }
+
+  .keyboards-box .keyboard-img {
+    transform: translate(-50%, -52%);
+    pointer-events: none;
+  }
 }
 
-.keyboard-img{
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate3d(-50%, -52%, 100px);
-    max-width: 350px;
-    transition: 0.5s;
+.keyboard-img {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate3d(-50%, -52%, 100px);
+  max-width: 350px;
+  transition: 0.5s;
 }
 
-.keyboards-box:hover .keyboard-img{
+@media (hover: hover) {
+  .keyboards-box:hover .keyboard-img {
     transform: translate3d(-50%, -52%, 100px) rotate(5deg) scale(1.2);
+  }
 }
-.keyboard-modal-img{
-    max-height: 60vh;
+
+.keyboard-modal-img {
+  max-height: 60vh;
 }
